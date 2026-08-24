@@ -1,0 +1,7 @@
+requests
+PyYAML
+Pillow
+numpy
+psutil
+trimesh
+matplotlib

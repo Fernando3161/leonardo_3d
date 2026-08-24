@@ -219,3 +219,10 @@ __marimo__/
 
 # Project-local machine configuration
 config/local_paths.yaml
+
+# Project-generated runtime data
+data/comfy_input/
+outputs/comfy/
+outputs/run_*/
+outputs/selected/
+*.pdf

@@ -143,3 +143,110 @@
 ### Next phase available
 
 - `PHASE-2` - Create repository scaffold and local virtual environment
+
+## PHASE-2 - Create repository scaffold and local virtual environment
+
+- Date: 2026-08-24
+- Branch: `p2_repository_scaffold_and_venv`
+- Outcome: `PASS`
+- Gate: `GATE-2 PASS`
+
+### Scope completed
+
+- Created the repository runtime scaffold, including staged-input, output,
+  workflow, source, test, and cache directories.
+- Preserved the existing prepared input files in `data/inputs/prepared/`; no
+  images were moved or overwritten.
+- Added an empty immutable-input placeholder at `data/inputs/raw/.gitkeep`.
+- Added `requirements.txt`, `config/baseline.yaml`, project documentation, and
+  generated-runtime ignore rules.
+- Created the isolated local `.venv` with Python 3.10.11 and installed only the
+  seven direct dependencies listed in `requirements.txt`.
+- Added minimal tests for canonical mesh filename formatting and deterministic
+  one-factor parameter expansion.
+- Recorded installed direct-package versions in `docs/environment_report.md`.
+
+### Files changed or created
+
+- `.gitignore`
+- `README.md`
+- `requirements.txt`
+- `config/baseline.yaml`
+- `data/inputs/raw/.gitkeep`
+- `outputs/.gitkeep`
+- `src/__init__.py`
+- `src/naming.py`
+- `src/parameter_expansion.py`
+- `tests/test_naming.py`
+- `tests/test_parameter_expansion.py`
+- `workflows/.gitkeep`
+- `docs/environment_report.md`
+- `docs/phase2_report.md`
+- `docs/phase2_report.pdf`
+- `docs/STATUS.md`
+
+### Local-only runtime directories created
+
+- `.venv/`
+- `.cache/comfy_temp/`
+- `data/comfy_input/`
+- `outputs/comfy/`
+
+### Direct dependency versions
+
+- `requests==2.34.2`
+- `PyYAML==6.0.3`
+- `Pillow==12.3.0`
+- `numpy==2.2.6`
+- `psutil==7.2.2`
+- `trimesh==5.0.0`
+- `matplotlib==3.10.9`
+
+### Commands executed
+
+- `git switch -c p2_repository_scaffold_and_venv`
+- `py -3.10 -m venv .venv`
+- `.venv\Scripts\python.exe -m pip install -r requirements.txt`
+- `.venv\Scripts\python.exe --version`
+- `.venv\Scripts\python.exe -m pip check`
+- `.venv\Scripts\python.exe -m unittest discover -s tests -v`
+- `.venv\Scripts\python.exe -c "... direct dependency imports and versions ..."`
+- `.venv\Scripts\python.exe -c "... prepared input validation ..."`
+- `git -C C:\Development\Repos\aleksander_mosaik status --short --branch`
+- `git -C C:\Development\Repos\aleksander_mosaik rev-parse HEAD`
+- `C:\Users\Fernando\AppData\Local\Pandoc\pandoc.exe --standalone docs\phase2_report.md --output .cache\phase2_report.html`
+- `C:\Program Files\Google\Chrome\Application\chrome.exe --headless --disable-gpu --no-pdf-header-footer --print-to-pdf=C:\Development\Repos\leonardo_3d\docs\phase2_report.pdf file:///C:/Development/Repos/leonardo_3d/.cache/phase2_report.html`
+
+### VERIFY-2
+
+- `.venv\Scripts\python.exe --version`
+  - `PASS` - `Python 3.10.11`.
+- `.venv\Scripts\python.exe -m pip check`
+  - `PASS` - no broken requirements found.
+- Direct dependency imports
+  - `PASS` - all seven direct dependencies import successfully from `.venv`.
+- `.venv\Scripts\python.exe -m unittest discover -s tests -v`
+  - `PASS` - 6 tests passed.
+- Prepared input validation
+  - `PASS` - `front.png`, `left.png`, `back.png`, and `right.png` are present,
+    1024x1024, RGBA, and have non-empty alpha bounds.
+- External ComfyUI state
+  - `PASS` - Alexander repository remains `main...origin/main` at
+    `c72a93c3dbd267461917cc2681dd47c0e1321fda`.
+- Local ignore rules
+  - `PASS` - `.venv/`, `.cache/`, `data/comfy_input/`, `outputs/comfy/`, and
+    `config/local_paths.yaml` are ignored by Git.
+- Phase report PDF validation
+  - `PASS` - Pandoc `3.10.2` produced `docs/phase2_report.pdf`; the file is
+    `87927` bytes with `%PDF-1.4` header, `%%EOF` end marker, and sha256
+    `8a1f98a26f6eca99b7490d2397e63616682be9f4eb0b8666f5834427dfcff37d`.
+
+### GATE-2
+
+- `PASS` - the local environment imports every direct dependency, the four
+  prepared images validate, all tests pass, and no file in the external ComfyUI
+  tree changed.
+
+### Next phase available
+
+- `PHASE-3` - Implement environment audit and ComfyUI launcher
