@@ -448,3 +448,96 @@
 ### Next phase available
 
 - `PHASE-5` - Run the fixed baseline
+
+## PHASE-5 - Run the fixed baseline
+
+- Date: 2026-08-24
+- Branch: `p5_fixed_baseline`
+- Outcome: `PASS`
+- Gate: `GATE-5 PASS`
+
+### Scope completed
+
+- Implemented bounded ComfyUI prompt submission, history polling, atomic
+  manifest writes, output collection, hashing, and mesh validation.
+- Copied the four prepared inputs into the project-owned ComfyUI staging
+  directory and verified each staged hash against its immutable source.
+- Wrote the batch manifest and submitted workflow before queueing the prompt.
+- Submitted exactly one baseline prompt.
+- Captured prompt response, API history, run log, submitted workflow, model and
+  workflow hashes, runtime/GPU metadata, and output hash.
+- Copied the GLB into the timestamped batch directory without moving or
+  overwriting the ComfyUI output file.
+- Validated the copied GLB with `trimesh` and confirmed non-empty geometry.
+
+### Files changed or created
+
+- `src/comfy_client.py`
+- `src/manifests.py`
+- `src/collect_outputs.py`
+- `src/run_baseline.py`
+- `docs/phase5_report.md`
+- `docs/phase5_report.pdf`
+- `docs/STATUS.md`
+- `outputs/run_20260824_1817/` (generated and ignored by Git)
+
+### Baseline evidence
+
+- Run/batch ID: `run_20260824_1817`
+- Prompt ID: `82055c29-002b-401f-8d4d-0121ad1cac80`
+- Prompt response: `PASS` - accepted with no node errors.
+- History status: `PASS` - `success`.
+- Duration: `40.297` seconds.
+- Mesh: `leonardo_v001_seed424242_st20_cfg7p5_lat3072_oct256_thr0p60.glb`.
+- Mesh SHA256: `8cfc53b3df45ce3a5e8fd8feb9663e89207e22658acc39de00523f873460046a`.
+- Geometry: `PASS` - 1 mesh, 176651 vertices, 356294 faces.
+- Model SHA256: `d36f5881bcdc56726b73e517cd444c13c60732431622da7268145355c8d38e9c`.
+- Workflow SHA256: `5adf2c61488123e78aa9a70c532ea15d9d034f0edba7119aa968c528e5c14f22`.
+- ComfyUI commit: `c72a93c3dbd267461917cc2681dd47c0e1321fda`.
+- GPU/CUDA: `NVIDIA GeForce RTX 5070 Ti`, CUDA `12.8`, PyTorch
+  `2.10.0+cu128`.
+
+### Commands executed
+
+- `git switch -c p5_fixed_baseline`
+- `.venv\Scripts\python.exe -m src.validate_workflow --api-url http://127.0.0.1:8188`
+- `.venv\Scripts\python.exe -m src.run_baseline`
+- `.venv\Scripts\python.exe -c "... manifest runtime metadata verification ..."`
+- `.venv\Scripts\python.exe -c "... trimesh GLB validation and hash ..."`
+- `.venv\Scripts\python.exe -m unittest discover -s tests`
+- `.venv\Scripts\python.exe -m pip check`
+- `GET http://127.0.0.1:8188/queue`
+- `git -C C:\Development\Repos\aleksander_mosaik status --short --branch`
+- `git -C C:\Development\Repos\aleksander_mosaik rev-parse HEAD`
+- `C:\Users\Fernando\AppData\Local\Pandoc\pandoc.exe --standalone docs\phase5_report.md --output .cache\phase5_report.html`
+- `C:\Program Files\Google\Chrome\Application\chrome.exe --headless --disable-gpu --no-pdf-header-footer --print-to-pdf=C:\Development\Repos\leonardo_3d\docs\phase5_report.pdf file:///C:/Development/Repos/leonardo_3d/.cache/phase5_report.html`
+
+### VERIFY-5
+
+- Submission count
+  - `PASS` - exactly one prompt response is recorded for this phase.
+- Prompt and history
+  - `PASS` - prompt response has no node errors; API history reports success.
+- Manifest completeness
+  - `PASS` - the batch manifest records inputs/hashes, view mapping, ComfyUI
+    root/commit, model/workflow hashes, GPU/CUDA, parameters, prompt ID, timing,
+    output location, output hash, and geometry summary.
+- GLB validation
+  - `PASS` - `trimesh` loads one non-empty mesh with 176651 vertices and
+    356294 faces.
+- External Git state
+  - `PASS` - unchanged at `c72a93c3dbd267461917cc2681dd47c0e1321fda`.
+- Phase report PDF validation
+  - `PASS` - Pandoc `3.10.2` produced `docs/phase5_report.pdf`; the file is
+    `94442` bytes with `%PDF-1.4` header, `%%EOF` end marker, and sha256
+    `9cf27d18589a231e2024df9cbede05167f92a5ee58c08072a763a530dc20a373`.
+
+### GATE-5
+
+- `PASS` - one GLB exists in `outputs/run_20260824_1817/meshes/`, loads with
+  `trimesh`, has a complete manifest, and traces to the exact inputs, workflow,
+  model, ComfyUI commit, and fixed baseline parameters.
+
+### Next phase available
+
+- `PHASE-6` - Implement and run controlled batches
