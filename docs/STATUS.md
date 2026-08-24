@@ -356,3 +356,95 @@
 ### Next phase available
 
 - `PHASE-4` - Adapt and validate the Leonardo Hunyuan workflow
+
+## PHASE-4 - Adapt and validate the Leonardo Hunyuan workflow
+
+- Date: 2026-08-24
+- Branch: `p4_workflow_adapt_and_validate`
+- Outcome: `PASS`
+- Gate: `GATE-4 PASS`
+
+### Scope completed
+
+- Adapted the Odysseus Hunyuan3D-2mv reference into Leonardo UI and API
+  workflow variants without modifying the reference repository.
+- Mapped canonical inputs exactly: `front.png` to `front`, `left.png` to
+  `left`, `back.png` to `back`, and `right.png` to `right`.
+- Replaced the output prefix with `mesh/leonardo`.
+- Implemented `src/validate_workflow.py` to validate classes, links, model,
+  parameters, output node, absence of absolute paths, live node schemas, and
+  mutation documentation.
+- Documented one API mutation path for every tunable baseline parameter.
+- Added static workflow validation tests.
+- Did not submit a prompt or generate a mesh.
+
+### Files changed or created
+
+- `workflows/leonardo_hunyuan3d_2mv_ui.json`
+- `workflows/leonardo_hunyuan3d_2mv_api.json`
+- `src/validate_workflow.py`
+- `tests/test_workflow_mutation.py`
+- `docs/workflow_mutation_paths.md`
+- `docs/phase4_report.md`
+- `docs/phase4_report.pdf`
+- `docs/STATUS.md`
+
+### Workflow evidence
+
+- Node graph: `PASS` - 16 expected nodes and 21 canonical links.
+- Input mapping: `PASS` - `front`, `left`, `back`, and `right` match the four
+  prepared files and conditioning slots exactly.
+- Checkpoint: `PASS` - `hunyuan3d-dit-v2-mv_fp16.safetensors`.
+- Baseline parameters: `PASS` - API values match `config/baseline.yaml`.
+- Output node: `PASS` - `SaveGLB` uses `mesh/leonardo`.
+- Mutation paths: `PASS` - each tunable baseline parameter has one documented
+  API path in `docs/workflow_mutation_paths.md`.
+
+### Commands executed
+
+- `git switch -c p4_workflow_adapt_and_validate`
+- `GET http://127.0.0.1:8188/object_info`
+- `GET http://127.0.0.1:8188/queue`
+- `.venv\Scripts\python.exe -m src.validate_workflow`
+- `.venv\Scripts\python.exe -m src.validate_workflow --api-url http://127.0.0.1:8188`
+- `.venv\Scripts\python.exe -m unittest discover -s tests -v`
+- `.venv\Scripts\python.exe -m pip check`
+- `git -C C:\Development\Repos\aleksander_mosaik status --short --branch`
+- `git -C C:\Development\Repos\aleksander_mosaik rev-parse HEAD`
+- `C:\Users\Fernando\AppData\Local\Pandoc\pandoc.exe --standalone docs\phase4_report.md --output .cache\phase4_report.html`
+- `C:\Program Files\Google\Chrome\Application\chrome.exe --headless --disable-gpu --no-pdf-header-footer --print-to-pdf=C:\Development\Repos\leonardo_3d\docs\phase4_report.pdf file:///C:/Development/Repos/leonardo_3d/.cache/phase4_report.html`
+
+### VERIFY-4
+
+- Static workflow validation
+  - `PASS` - classes, model reference, links, canonical mapping, baseline
+    parameters, output node, and mutation documentation all validate.
+- Live schema validation
+  - `PASS` - every API node class and input name is accepted by the live
+    `/object_info` schemas; the required checkpoint is exposed.
+- Prompt queue
+  - `PASS` - `/queue` shows no running or pending prompts after validation.
+- Tests and dependency integrity
+  - `PASS` - 9 tests passed and `pip check` found no broken requirements.
+- External Git state
+  - `PASS` - unchanged at `c72a93c3dbd267461917cc2681dd47c0e1321fda`.
+- Phase report PDF validation
+  - `PASS` - Pandoc `3.10.2` produced `docs/phase4_report.pdf`; the file is
+    `94934` bytes with `%PDF-1.4` header, `%%EOF` end marker, and sha256
+    `2ed1fa114253a65fb876ec151b4e685dfec5a79d8d3292a3fc686797b055f0b5`.
+
+### Dry-validation note
+
+- `INFO` - This ComfyUI version has no validation-only `/prompt` mode. Its
+  prompt endpoint validates and queues an accepted prompt in the same request,
+  so no prompt was submitted during Phase 4.
+
+### GATE-4
+
+- `PASS` - the API workflow matches the live ComfyUI structural schemas, every
+  parameter has a single documented mutation path, and the four-view mapping
+  is verified. No generation was queued.
+
+### Next phase available
+
+- `PHASE-5` - Run the fixed baseline
