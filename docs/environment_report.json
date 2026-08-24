@@ -1,0 +1,258 @@
+{
+  "api": {
+    "missing_nodes": [],
+    "node_count": 690,
+    "runtime_arguments": {
+      "--input-directory": "C:\\Development\\Repos\\leonardo_3d\\data\\comfy_input",
+      "--output-directory": "C:\\Development\\Repos\\leonardo_3d\\outputs\\comfy",
+      "--temp-directory": "C:\\Development\\Repos\\leonardo_3d\\.cache\\comfy_temp"
+    },
+    "system_stats": {
+      "devices": [
+        {
+          "index": 0,
+          "name": "cuda:0 NVIDIA GeForce RTX 5070 Ti : cudaMallocAsync",
+          "torch_vram_free": 0,
+          "torch_vram_total": 0,
+          "type": "cuda",
+          "vram_free": 15645802496,
+          "vram_total": 17094475776
+        }
+      ],
+      "system": {
+        "argv": [
+          "C:\\Development\\Repos\\aleksander_mosaik\\ComfyUI\\main.py",
+          "--listen",
+          "127.0.0.1",
+          "--port",
+          "8188",
+          "--disable-auto-launch",
+          "--input-directory",
+          "C:\\Development\\Repos\\leonardo_3d\\data\\comfy_input",
+          "--output-directory",
+          "C:\\Development\\Repos\\leonardo_3d\\outputs\\comfy",
+          "--temp-directory",
+          "C:\\Development\\Repos\\leonardo_3d\\.cache\\comfy_temp"
+        ],
+        "comfyui_version": "0.17.0",
+        "embedded_python": false,
+        "installed_templates_version": "0.9.21",
+        "os": "win32",
+        "python_version": "3.10.11 (tags/v3.10.11:7d4cc5a, Apr  5 2023, 00:38:17) [MSC v.1929 64 bit (AMD64)]",
+        "pytorch_version": "2.10.0+cu128",
+        "ram_free": 17763057664,
+        "ram_total": 33409605632,
+        "required_frontend_version": "1.41.19",
+        "required_templates_version": "0.9.21"
+      }
+    }
+  },
+  "checks": [
+    {
+      "detail": "3.10.11 at C:\\Development\\Repos\\leonardo_3d\\.venv\\Scripts\\python.exe",
+      "name": "local_python",
+      "remediation": null,
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "detail": "requests==2.34.2, PyYAML==6.0.3, Pillow==12.3.0, numpy==2.2.6, psutil==7.2.2, trimesh==5.0.0, matplotlib==3.10.9",
+      "name": "local_direct_packages",
+      "remediation": null,
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "detail": "C:\\Development\\Repos\\aleksander_mosaik\\ComfyUI\\main.py",
+      "name": "comfyui_main",
+      "remediation": null,
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "detail": "C:\\Development\\Repos\\aleksander_mosaik\\ComfyUI\\venv\\Scripts\\python.exe",
+      "name": "comfyui_python",
+      "remediation": null,
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "detail": "C:\\Development\\Repos\\aleksander_mosaik\\ComfyUI\\models\\checkpoints\\hunyuan3d-dit-v2-mv_fp16.safetensors",
+      "name": "hunyuan_model",
+      "remediation": null,
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "detail": "{\"cuda_available\": true, \"cuda_version\": \"12.8\", \"gpu\": \"NVIDIA GeForce RTX 5070 Ti\", \"torch\": \"2.10.0+cu128\", \"vram_bytes\": 17094475776}",
+      "name": "cuda",
+      "remediation": null,
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "detail": "c72a93c3dbd267461917cc2681dd47c0e1321fda ## main...origin/main",
+      "name": "comfyui_git",
+      "remediation": null,
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "detail": "C:\\Development\\Repos\\leonardo_3d\\data\\comfy_input, C:\\Development\\Repos\\leonardo_3d\\outputs\\comfy, C:\\Development\\Repos\\leonardo_3d\\.cache\\comfy_temp",
+      "name": "project_runtime_directories",
+      "remediation": null,
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "detail": "all canonical inputs valid",
+      "name": "prepared_inputs",
+      "remediation": null,
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "detail": "78432546816 bytes free",
+      "name": "free_disk",
+      "remediation": null,
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "detail": "http://127.0.0.1:8188 responds",
+      "name": "comfyui_api",
+      "remediation": null,
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "detail": "{\"--input-directory\": \"C:\\\\Development\\\\Repos\\\\leonardo_3d\\\\data\\\\comfy_input\", \"--output-directory\": \"C:\\\\Development\\\\Repos\\\\leonardo_3d\\\\outputs\\\\comfy\", \"--temp-directory\": \"C:\\\\Development\\\\Repos\\\\leonardo_3d\\\\.cache\\\\comfy_temp\"}",
+      "name": "project_runtime_arguments",
+      "remediation": null,
+      "required": true,
+      "status": "PASS"
+    },
+    {
+      "detail": "all required nodes present",
+      "name": "required_nodes",
+      "remediation": null,
+      "required": true,
+      "status": "PASS"
+    }
+  ],
+  "comfyui": {
+    "git": {
+      "commit": "c72a93c3dbd267461917cc2681dd47c0e1321fda",
+      "repository": "C:\\Development\\Repos\\aleksander_mosaik",
+      "status": "## main...origin/main"
+    },
+    "main_py": "C:\\Development\\Repos\\aleksander_mosaik\\ComfyUI\\main.py",
+    "model_path": "C:\\Development\\Repos\\aleksander_mosaik\\ComfyUI\\models\\checkpoints\\hunyuan3d-dit-v2-mv_fp16.safetensors",
+    "model_size_bytes": 4928151562,
+    "python": "C:\\Development\\Repos\\aleksander_mosaik\\ComfyUI\\venv\\Scripts\\python.exe",
+    "root": "C:\\Development\\Repos\\aleksander_mosaik\\ComfyUI",
+    "torch": {
+      "cuda_available": true,
+      "cuda_version": "12.8",
+      "gpu": "NVIDIA GeForce RTX 5070 Ti",
+      "torch": "2.10.0+cu128",
+      "vram_bytes": 17094475776
+    }
+  },
+  "endpoint": "http://127.0.0.1:8188",
+  "free_disk_bytes": 78432546816,
+  "generated_at": "2026-08-24T16:28:52+02:00",
+  "local_python": {
+    "executable": "C:\\Development\\Repos\\leonardo_3d\\.venv\\Scripts\\python.exe",
+    "packages": {
+      "Pillow": "12.3.0",
+      "PyYAML": "6.0.3",
+      "matplotlib": "3.10.9",
+      "numpy": "2.2.6",
+      "psutil": "7.2.2",
+      "requests": "2.34.2",
+      "trimesh": "5.0.0"
+    },
+    "version": "3.10.11"
+  },
+  "prepared_inputs": [
+    {
+      "bounds": [
+        262,
+        62,
+        761,
+        962
+      ],
+      "exists": true,
+      "filename": "front.png",
+      "has_alpha": true,
+      "mode": "RGBA",
+      "path": "C:\\Development\\Repos\\leonardo_3d\\data\\inputs\\prepared\\front.png",
+      "sha256": "4d1c83b57ddab6f3af9d7ab3e1308a60b8ed6150f0785cd6ad989839d917154f",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "bounds": [
+        258,
+        62,
+        765,
+        962
+      ],
+      "exists": true,
+      "filename": "left.png",
+      "has_alpha": true,
+      "mode": "RGBA",
+      "path": "C:\\Development\\Repos\\leonardo_3d\\data\\inputs\\prepared\\left.png",
+      "sha256": "ae1e0a3faf19d222b8c7c3683f3c3bb916b0ee408c478de1bda2d33d05f07c24",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "bounds": [
+        222,
+        62,
+        802,
+        962
+      ],
+      "exists": true,
+      "filename": "back.png",
+      "has_alpha": true,
+      "mode": "RGBA",
+      "path": "C:\\Development\\Repos\\leonardo_3d\\data\\inputs\\prepared\\back.png",
+      "sha256": "eacac6f234e4ab6fc282f2b86e30995c8da4d455b8d86ea3398457f636b91168",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "bounds": [
+        288,
+        62,
+        736,
+        962
+      ],
+      "exists": true,
+      "filename": "right.png",
+      "has_alpha": true,
+      "mode": "RGBA",
+      "path": "C:\\Development\\Repos\\leonardo_3d\\data\\inputs\\prepared\\right.png",
+      "sha256": "d419d17e42e20652ed45aa2560201755317b6d009d98c802ee4dd694a93939bf",
+      "size": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "project_root": "C:\\Development\\Repos\\leonardo_3d",
+  "runtime_directories": [
+    "C:\\Development\\Repos\\leonardo_3d\\data\\comfy_input",
+    "C:\\Development\\Repos\\leonardo_3d\\outputs\\comfy",
+    "C:\\Development\\Repos\\leonardo_3d\\.cache\\comfy_temp"
+  ]
+}

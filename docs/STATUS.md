@@ -250,3 +250,109 @@
 ### Next phase available
 
 - `PHASE-3` - Implement environment audit and ComfyUI launcher
+
+## PHASE-3 - Implement environment audit and ComfyUI launcher
+
+- Date: 2026-08-24
+- Branch: `p3_environment_audit_and_launcher`
+- Outcome: `PASS`
+- Gate: `GATE-3 PASS`
+
+### Scope completed
+
+- Implemented `src/launch_comfy.py` and `launch_comfy.bat` to launch the
+  external ComfyUI interpreter without activating or modifying its environment.
+- Routed ComfyUI input, output, and temporary data to `data/comfy_input/`,
+  `outputs/comfy/`, and `.cache/comfy_temp/` respectively.
+- Implemented `src/audit_environment.py`, which writes human-readable
+  `docs/environment_report.md` and machine-readable
+  `docs/environment_report.json`.
+- Audited the local environment, external Python, Git state, CUDA/GPU, model,
+  canonical inputs, writable project runtime paths, free disk, API health, and
+  required node classes.
+- Added a launcher unit test and verified all existing tests.
+- Started ComfyUI only through the new project launcher; the external
+  repository stayed unchanged.
+
+### Files changed or created
+
+- `src/launch_comfy.py`
+- `src/audit_environment.py`
+- `launch_comfy.bat`
+- `tests/test_launch_comfy.py`
+- `docs/environment_report.md`
+- `docs/environment_report.json`
+- `docs/phase3_report.md`
+- `docs/phase3_report.pdf`
+- `docs/STATUS.md`
+
+### Live runtime evidence
+
+- ComfyUI endpoint: `http://127.0.0.1:8188`
+- `/system_stats`: `PASS` - HTTP 200.
+- `/object_info`: `PASS` - HTTP 200, 690 node classes reported.
+- Required Hunyuan nodes: `PASS` - all 10 required classes are present.
+- External interpreter: `Python 3.10.11`.
+- PyTorch/CUDA: `2.10.0+cu128`, CUDA `12.8`, available.
+- GPU: `NVIDIA GeForce RTX 5070 Ti`, `17094475776` bytes total VRAM.
+- Checkpoint: `hunyuan3d-dit-v2-mv_fp16.safetensors` present at the verified
+  external model path.
+- External Git state after launch: `main...origin/main` at
+  `c72a93c3dbd267461917cc2681dd47c0e1321fda`.
+- Runtime argument verification: `PASS` - server reports only Leonardo-owned
+  input/output/temp directories.
+
+### Commands executed
+
+- `git switch -c p3_environment_audit_and_launcher`
+- `C:\Development\Repos\aleksander_mosaik\ComfyUI\venv\Scripts\python.exe C:\Development\Repos\aleksander_mosaik\ComfyUI\main.py --help`
+- `C:\Development\Repos\aleksander_mosaik\ComfyUI\venv\Scripts\python.exe -c "... torch and CUDA inspection ..."`
+- `.venv\Scripts\python.exe -m unittest discover -s tests -v`
+- `.venv\Scripts\python.exe -m src.launch_comfy --detach`
+- `.venv\Scripts\python.exe -m src.audit_environment --require-api`
+- `.venv\Scripts\python.exe -m pip check`
+- `GET http://127.0.0.1:8188/system_stats`
+- `GET http://127.0.0.1:8188/object_info`
+- `git -C C:\Development\Repos\aleksander_mosaik status --short --branch`
+- `git -C C:\Development\Repos\aleksander_mosaik rev-parse HEAD`
+- `C:\Users\Fernando\AppData\Local\Pandoc\pandoc.exe --standalone docs\phase3_report.md --output .cache\phase3_report.html`
+- `C:\Program Files\Google\Chrome\Application\chrome.exe --headless --disable-gpu --no-pdf-header-footer --print-to-pdf=C:\Development\Repos\leonardo_3d\docs\phase3_report.pdf file:///C:/Development/Repos/leonardo_3d/.cache/phase3_report.html`
+
+### VERIFY-3
+
+- Live API endpoints
+  - `PASS` - `/system_stats` and `/object_info` returned HTTP 200.
+- Required node classes
+  - `PASS` - `ImageOnlyCheckpointLoader`, `LoadImage`, `CLIPVisionEncode`,
+    `Hunyuan3Dv2ConditioningMultiView`, `ModelSamplingAuraFlow`,
+    `EmptyLatentHunyuan3Dv2`, `KSampler`, `VAEDecodeHunyuan3D`, `VoxelToMesh`,
+    and `SaveGLB` are present.
+- Environment audit
+  - `PASS` - required local, external, model, CUDA, input, storage, and
+    project-runtime directory checks passed.
+- Project runtime routing
+  - `PASS` - live ComfyUI arguments reference Leonardo input/output/temp paths.
+- Local verification
+  - `PASS` - 7 unit tests and `pip check` passed.
+- External Git state
+  - `PASS` - unchanged at `c72a93c3dbd267461917cc2681dd47c0e1321fda`.
+- Phase report PDF validation
+  - `PASS` - Pandoc `3.10.2` produced `docs/phase3_report.pdf`; the file is
+    `102542` bytes with `%PDF-1.4` header, `%%EOF` end marker, and sha256
+    `851f2b43508c665ff6213b60c94285605b30cdf5f296198e047f92839d2e2b19`.
+
+### GATE-3
+
+- `PASS` - ComfyUI started at `127.0.0.1:8188`; `/system_stats` and
+  `/object_info` respond; the audit reports the required model and node classes
+  as present; and the external Git state is unchanged.
+
+### Current service
+
+- `INFO` - ComfyUI remains running through the project launcher at
+  `http://127.0.0.1:8188` with PID `18428`; process metadata and logs are
+  local-only under `.cache/`.
+
+### Next phase available
+
+- `PHASE-4` - Adapt and validate the Leonardo Hunyuan workflow
