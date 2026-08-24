@@ -634,3 +634,74 @@
 ### Next phase available
 
 - `PHASE-7` - Preview, compare, and select the handoff mesh
+
+## PHASE-7 - Preview, compare, and select the handoff mesh
+
+- Date: 2026-08-24
+- Branch: `p7_preview_compare_select`
+- Outcome: `PASS WITH WARNINGS`
+- Gate: `GATE-7 PASS`
+
+### Scope completed
+
+- Added repeatable, high-contrast GLB inspection rendering and labeled contact-sheet tooling.
+- Rendered front, left, back, right, and three-quarter previews for the baseline plus all nine controlled-batch meshes.
+- Reviewed silhouette, cap, face/nose/eye readability, beard separation, rear/shoulders, base completeness, and obvious geometry presentation.
+- Selected `leonardo_v005_seed424242_st40_cfg7p5_lat3072_oct256_thr0p60.glb` from `run_20260824_1829`, job `06_steps_steps_40`, and copied it to `outputs/selected/` without changing the original.
+- Documented comparison findings, rejected-candidate defects, traceability, and the Blender cleanup recommendation in `docs/results_summary.md`.
+
+### Files changed or created
+
+- `src/render_previews.py`
+- `src/build_contact_sheet.py`
+- `tests/test_build_contact_sheet.py`
+- `docs/results_summary.md`
+- `docs/phase7_report.md`
+- `docs/phase7_report.pdf`
+- `docs/STATUS.md`
+- `outputs/run_20260824_1817/previews/` (generated and ignored by Git)
+- `outputs/run_20260824_1829/previews/` and `contact_sheet.png` (generated and ignored by Git)
+- `outputs/selected/leonardo_v005_seed424242_st40_cfg7p5_lat3072_oct256_thr0p60.glb` (generated and ignored by Git)
+
+### Selection evidence
+
+- Selected GLB SHA-256: `2b60144a7cdcc6b72f00d34652d2e8e5183ac9f3b74e0170838eec5a681a1406`.
+- Parameters: seed `424242`, steps `40`, CFG `7.5`, latent resolution `3072`, octree `256`, threshold `0.60`.
+- Prompt ID: `a39432f5-a730-4737-8d9c-fad7ca3e9ae0`.
+- Source record: `outputs/run_20260824_1829/batch_manifest.yaml`, row `06_steps_steps_40`.
+- Selected geometry: `177434` vertices and `358044` faces.
+
+### Commands executed
+
+- `git switch -c p7_preview_compare_select`
+- `.venv\\Scripts\\python.exe -m unittest discover -s tests -v`
+- `.venv\\Scripts\\python.exe -m src.render_previews ...`
+- `.venv\\Scripts\\python.exe -m src.build_contact_sheet ...`
+- `.venv\\Scripts\\python.exe -c "... selected GLB topology inspection ..."`
+- `Get-FileHash outputs\\run_20260824_1829\\meshes\\leonardo_v005_seed424242_st40_cfg7p5_lat3072_oct256_thr0p60.glb -Algorithm SHA256`
+- `C:\\Users\\Fernando\\AppData\\Local\\Pandoc\\pandoc.exe --standalone docs\\phase7_report.md --output .cache\\phase7_report.html`
+- `C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe --headless --disable-gpu --no-pdf-header-footer --print-to-pdf=... docs\\phase7_report.html`
+
+### VERIFY-7
+
+- Preview coverage
+  - `PASS` - all 10 candidates have five fixed inspection views; the combined contact sheet contains all 10 candidate rows.
+- Selected handoff
+  - `PASS` - `v005` is explicitly identified, source batch/job/parameters/prompt/hash are recorded, and a copy exists in `outputs/selected/`.
+- Defect review
+  - `PASS` - visual comparison notes and rejected-candidate observations are recorded in `docs/results_summary.md`.
+- Mesh status
+  - `PASS WITH WARNINGS` - the selected GLB loads and has non-empty geometry, but reports `watertight=False` and `winding_consistent=False`; it is suitable for Blender cleanup only.
+- Print-readiness claim
+  - `PASS` - no print-ready, STL, manifold, or slicer-validation claim is made.
+- Phase report PDF
+  - `PASS` - Pandoc `3.10.2` and Chrome produced `docs/phase7_report.pdf`;
+    the file is `95189` bytes with a `%PDF-1.4` header and `%%EOF` end marker.
+
+### GATE-7
+
+- `PASS` - the handoff GLB is explicitly identified and traceable, previews exist, comparison defects are documented, and the topology warning prevents any unsupported print-readiness claim.
+
+### Project-plan status
+
+- All seven planned phases are complete. Blender cleanup and print preparation remain explicitly out of scope for this plan.

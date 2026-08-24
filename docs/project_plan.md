@@ -497,6 +497,9 @@ Pass only if every requested job has an explicit success or failure record, no o
 #### Objective
 
 Make the generated meshes easy to compare and select one for later Blender/STL work.
+The previews must be cleardly distinguisheable, with high constrast so that the 
+facial features of Leonardo can be clearly distinguisheable without necessitating
+opening the figures in Blender. 
 
 #### Tasks
 
