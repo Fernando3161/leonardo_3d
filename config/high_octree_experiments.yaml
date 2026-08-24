@@ -1,0 +1,5 @@
+# Hold v008 settings fixed and test the two higher valid octree resolutions.
+families:
+  - id: high_octree
+    parameter: octree_resolution
+    values: [448, 512]

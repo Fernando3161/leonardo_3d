@@ -1,0 +1,14 @@
+# Twelve one-factor variants around the high-resolution v512 reference.
+families:
+  - id: seed
+    parameter: seed
+    values: [1357911, 2468022, 9876543]
+  - id: steps
+    parameter: steps
+    values: [16, 24, 28]
+  - id: cfg
+    parameter: cfg
+    values: [6.5, 8.0, 9.0]
+  - id: threshold
+    parameter: threshold
+    values: [0.55, 0.65, 0.70]

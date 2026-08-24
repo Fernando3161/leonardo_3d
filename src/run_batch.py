@@ -18,6 +18,7 @@ import yaml
 from src.collect_outputs import copy_glb, find_glb_from_history
 from src.comfy_client import ComfyClient
 from src.manifests import atomic_write_text, sha256_file, write_json, write_yaml
+from src.mesh_quality import inspect_mesh_quality
 from src.naming import mesh_filename
 from src.run_baseline import create_run_directory, external_metadata, runtime_metadata, stage_inputs, validate_mesh
 from src.validate_workflow import MUTATION_PATHS, validate_workflows
@@ -67,10 +68,30 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--continue-on-error", action="store_true")
     parser.add_argument("--api-url", default="http://127.0.0.1:8188")
     parser.add_argument("--timeout-seconds", type=float, default=7200.0)
+    parser.add_argument(
+        "--baseline-config",
+        type=Path,
+        default=Path("config/baseline.yaml"),
+        help="Baseline parameter YAML, relative to the project root by default.",
+    )
+    parser.add_argument(
+        "--experiments-config",
+        type=Path,
+        default=Path("config/experiments.yaml"),
+        help="One-factor experiment YAML, relative to the project root by default.",
+    )
+    parser.add_argument(
+        "--reference-mesh",
+        type=Path,
+        default=None,
+        help="Existing mesh to record as the visual reference for this batch.",
+    )
     args = parser.parse_args(argv)
     root = Path(__file__).resolve().parents[1]
-    baseline = read_yaml(root / "config" / "baseline.yaml")
-    jobs = plan_jobs(baseline, read_yaml(root / "config" / "experiments.yaml"))
+    baseline_path = args.baseline_config if args.baseline_config.is_absolute() else root / args.baseline_config
+    experiments_path = args.experiments_config if args.experiments_config.is_absolute() else root / args.experiments_config
+    baseline = read_yaml(baseline_path)
+    jobs = plan_jobs(baseline, read_yaml(experiments_path))
     print(summary_text(jobs))
     if not args.execute:
         print(f"Dry run: {sum(job['action'] == 'submit' for job in jobs)} prompts would be submitted.")
@@ -78,8 +99,11 @@ def main(argv: Sequence[str] | None = None) -> int:
     errors = validate_workflows(root, args.api_url)
     if errors:
         raise RuntimeError("Workflow validation failed: " + "; ".join(errors))
-    baseline_run = root / "outputs" / "run_20260824_1817"
-    baseline_manifest = read_yaml(baseline_run / "batch_manifest.yaml")
+    default_reference_manifest = read_yaml(root / "outputs" / "run_20260824_1817" / "batch_manifest.yaml")
+    reference_mesh = args.reference_mesh or Path(default_reference_manifest["output"]["mesh"])
+    reference_mesh = reference_mesh if reference_mesh.is_absolute() else root / reference_mesh
+    if not reference_mesh.is_file():
+        raise FileNotFoundError(f"Reference mesh does not exist: {reference_mesh}")
     run_dir = create_run_directory(root)
     for directory in ("submitted_workflows", "history", "logs", "meshes", "previews", "job_manifests"):
         (run_dir / directory).mkdir()
@@ -89,7 +113,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     engine["runtime"] = runtime_metadata(args.api_url)
     template_path = root / "workflows" / "leonardo_hunyuan3d_2mv_api.json"
     template = json.loads(template_path.read_text(encoding="utf-8"))
-    batch_manifest: dict[str, Any] = {"run_id": run_dir.name, "batch_id": run_dir.name, "timestamp": datetime.now().astimezone().isoformat(timespec="seconds"), "status": "running", "baseline_reference": {"run_id": baseline_manifest["run_id"], "mesh": baseline_manifest["output"]["mesh"], "sha256": baseline_manifest["output"]["sha256"]}, "inputs": inputs, "engine": engine, "workflow": {"filename": template_path.name, "sha256": sha256_file(template_path)}, "jobs": jobs}
+    batch_manifest: dict[str, Any] = {"run_id": run_dir.name, "batch_id": run_dir.name, "timestamp": datetime.now().astimezone().isoformat(timespec="seconds"), "status": "running", "baseline_parameters": baseline, "baseline_reference": {"run_id": reference_mesh.parents[1].name, "mesh": str(reference_mesh), "sha256": sha256_file(reference_mesh)}, "inputs": inputs, "engine": engine, "workflow": {"filename": template_path.name, "sha256": sha256_file(template_path)}, "jobs": jobs}
     write_yaml(run_dir / "batch_manifest.yaml", batch_manifest)
     rows: list[dict[str, Any]] = []
     client = ComfyClient(args.api_url)
@@ -98,7 +122,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         job_id = f"{index:02d}_{job['family']}_{job['parameter']}_{str(job['value']).replace('.', 'p')}"
         row = {"job_id": job_id, "family": job["family"], "parameter": job["parameter"], "value": job["value"], "action": job["action"], "status": "", "duration_seconds": "", "prompt_id": "", "mesh_path": "", "error": ""}
         if job["action"] == "reuse_baseline":
-            row.update({"status": "REUSED_BASELINE", "mesh_path": baseline_manifest["output"]["mesh"]})
+            row.update({"status": "REUSED_BASELINE", "mesh_path": str(reference_mesh)})
             rows.append(row)
             write_summary(run_dir / "batch_summary.csv", rows)
             continue
@@ -122,8 +146,9 @@ def main(argv: Sequence[str] | None = None) -> int:
             mesh = copy_glb(source, run_dir / "meshes" / mesh_filename(version=version, seed=params["seed"], steps=params["steps"], cfg=params["cfg"], latent_resolution=params["latent_resolution"], octree_resolution=params["octree_resolution"], threshold=params["threshold"]))
             version += 1
             geometry = validate_mesh(mesh)
+            quality = inspect_mesh_quality(mesh)
             duration = round(time.monotonic() - started, 3)
-            job_manifest.update({"status": "success", "duration_seconds": duration, "output": {"comfy_glb": str(source), "mesh": str(mesh), "sha256": sha256_file(mesh), "geometry": geometry}})
+            job_manifest.update({"status": "success", "duration_seconds": duration, "output": {"comfy_glb": str(source), "mesh": str(mesh), "sha256": sha256_file(mesh), "geometry": geometry, "quality": quality}})
             write_yaml(run_dir / "job_manifests" / f"{job_id}.yaml", job_manifest)
             row.update({"status": "SUCCESS", "duration_seconds": duration, "prompt_id": prompt_id, "mesh_path": str(mesh)})
         except Exception as error:

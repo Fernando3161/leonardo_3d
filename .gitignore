@@ -226,3 +226,7 @@ outputs/comfy/
 outputs/run_*/
 outputs/selected/
 *.pdf
+
+# Curated documentation images remain tracked; all batch previews stay ignored.
+!docs/images/
+!docs/images/*.png

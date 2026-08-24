@@ -37,3 +37,46 @@ head, cap, beard, shoulders, and base are present and recognizable in the
 consistent previews. Cleanup must include topology repair, normal/winding
 repair, manifold validation, deliberate low-poly reduction, and any base or
 pedestal redesign before export or slicer validation.
+
+## Octree-density follow-up
+
+The original selected `v005` handoff remains unchanged. A separate controlled
+ComfyUI batch held its generation settings fixed and lowered only
+`octree_resolution`:
+
+| Octree | Mesh | Faces | Reduction from v005 | Review |
+| --- | --- | ---: | ---: | --- |
+| 192 | `v002` | 201474 | 43.7% | Closest visual match to v005. |
+| 160 | `v003` | 140582 | 60.7% | Best lower-density trade-off; face and beard remain recognizable. |
+| 128 | `v004` | 90888 | 74.6% | Strongest reduction, with visibly softer facial details. |
+
+The comparison sheet is at `outputs/run_20260824_2332/contact_sheet.png`.
+`v003` at octree `160` is recommended for the next review if lower polygon
+count is preferred, but it has not replaced the Phase 7 handoff selection.
+
+## High-octree follow-up
+
+The visually preferred `v008` mesh at octree `384` was used as a fixed
+reference for upper-range ComfyUI generation. Only octree resolution changed:
+
+| Octree | Mesh | Faces | Review |
+| --- | --- | ---: | --- |
+| 384 | `v008` | 797530 | Visual reference. |
+| 448 | `v002` | 1085486 | Same silhouette and features, with denser surface sampling. |
+| 512 | `v003` | 1422876 | Smoothest high-resolution presentation; recommended when triangle count is acceptable. |
+
+The high-octree comparison sheet is at
+`outputs/run_20260824_2339/contact_sheet.png`. The `512` candidate has not
+replaced the Phase 7 selected handoff automatically. It remains non-watertight
+with inconsistent winding and is therefore not print-ready despite its more
+finished appearance.
+
+## Final Quality Sweep
+
+The final twelve-job sweep is stored at `outputs/run_20260825_0001/`.
+`leonardo_v003_seed424242_st20_cfg7p5_lat3072_oct512_thr0p60.glb` remains the
+appearance winner. `leonardo_v008_seed424242_st20_cfg6p5_lat3072_oct512_thr0p60.glb`
+is the lowest-defect generated candidate, with five measured open boundary
+edges and total boundary length `0.035517`. See that run's `defect_report.md`,
+`defect_metrics.json`, `contact_sheet.png`, `previews/`, and `defect_overlays/`
+for the reproducible evidence.

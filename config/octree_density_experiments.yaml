@@ -1,0 +1,5 @@
+# Controlled lower-density mesh extraction variants for selected v005 settings.
+families:
+  - id: octree_density
+    parameter: octree_resolution
+    values: [192, 160, 128]

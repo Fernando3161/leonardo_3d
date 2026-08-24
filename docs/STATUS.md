@@ -705,3 +705,86 @@
 ### Project-plan status
 
 - All seven planned phases are complete. Blender cleanup and print preparation remain explicitly out of scope for this plan.
+
+## OCTREE-DENSITY FOLLOW-UP - Controlled generation from selected v005 settings
+
+- Date: 2026-08-24
+- Branch: `p8_octree_density_generation`
+- Outcome: `PASS WITH WARNINGS`
+
+### Scope completed
+
+- Added configurable baseline, experiment, and reference-mesh inputs to `src/run_batch.py` without changing the original baseline configuration.
+- Created `config/selected_v005.yaml` and `config/octree_density_experiments.yaml` to hold v005 settings fixed while varying only octree resolution.
+- Generated exactly three lower-octree candidates at `192`, `160`, and `128` in `outputs/run_20260824_2332/`.
+- Rendered the three candidates beside v005 and wrote the comparison contact sheet.
+- Preserved the Phase 7 selected GLB; no handoff file was replaced.
+
+### Verification
+
+- `PASS` - dry run planned exactly three submissions and no baseline reuse.
+- `PASS` - live ComfyUI workflow validation completed before submission.
+- `PASS` - all three API history records report `success`, with a non-empty GLB, job manifest, submitted workflow, response, history, hash, and geometry record.
+- `PASS WITH WARNINGS` - each new GLB is non-watertight with inconsistent winding; no print-readiness claim is made.
+- `PASS` - contact sheet and all five required views per candidate exist.
+
+### Result
+
+- Recommended lower-density candidate: `leonardo_v003_seed424242_st40_cfg7p5_lat3072_oct160_thr0p60.glb` with `140582` faces, a 60.7% reduction from selected v005.
+- Full results: `docs/results_summary.md` and `docs/phase8_octree_density_report.md`.
+
+## HIGH-OCTREE FOLLOW-UP - Controlled refinement from v008 settings
+
+- Date: 2026-08-24
+- Branch: `p9_high_octree_refinement`
+- Outcome: `PASS WITH WARNINGS`
+
+### Scope completed
+
+- Added high-octree configuration files that preserve v008 parameters and vary only octree resolution.
+- Verified from the live ComfyUI schema that octree resolution accepts `16` through `512`.
+- Generated exactly two new GLBs at octree `448` and `512` in `outputs/run_20260824_2339/`.
+- Rendered both candidates beside v008 with all five fixed grayscale preview views and a contact sheet.
+- Preserved the original Phase 7 selected handoff without automatic replacement.
+
+### Verification
+
+- `PASS` - dry run planned exactly two submissions and no baseline reuse.
+- `PASS` - live workflow validation passed before submission; both ComfyUI history records report `success`.
+- `PASS` - batch manifest, job manifests, submitted workflows, API response/history, hashes, meshes, and previews exist for both jobs.
+- `PASS WITH WARNINGS` - both generated GLBs are non-watertight with inconsistent winding; no print-readiness claim is made.
+- `PASS` - 11 unit tests and `pip check` passed; the external ComfyUI checkout remains unchanged.
+
+### Result
+
+- Visual recommendation: `leonardo_v003_seed424242_st20_cfg7p5_lat3072_oct512_thr0p60.glb`, with `1422876` faces.
+- Review sheet: `outputs/run_20260824_2339/contact_sheet.png`.
+- Full results: `docs/results_summary.md` and `docs/phase9_high_octree_report.md`.
+
+## FINAL QUALITY SWEEP - Automated review and repository closeout
+
+- Date: 2026-08-25
+- Branch: `p11_final_quality_sweep`
+- Outcome: `PASS WITH WARNINGS`
+
+### Scope completed
+
+- Added batch-integrated mesh-quality inspection for open boundary edges and length, non-manifold edges, degenerate faces, watertightness, and winding consistency.
+- Added batch finalization that generates fixed previews, red boundary overlays, contact sheets, machine-readable metrics, and a mini-report under the batch directory.
+- Ran 12 controlled octree-512 variants around the final visual reference: all submitted jobs succeeded with no overwrite.
+- Recorded the appearance winner and lowest-measurable-defect winner in `outputs/run_20260825_0001/defect_report.md`.
+- Rewrote `README.md` in English, preserved the existing GPLv2 `LICENSE`, credited Fernando Penaherrera V., documented setup/models/workflow/safety, and embedded four winner-view images.
+
+### Verification
+
+- `PASS` - 12 of 12 jobs report `SUCCESS`; the run manifest, submitted workflows, responses, histories, job manifests, hashes, GLBs, previews, and overlays exist.
+- `PASS` - all 13 review candidates (reference plus 12 jobs) have five normal previews and five boundary-overlay views.
+- `PASS` - the mini-report names an appearance winner and a lowest-defect winner with reproducible metrics.
+- `PASS` - 13 unit tests and `pip check` pass.
+- `PASS WITH WARNINGS` - all candidates remain non-watertight with inconsistent winding; no print-readiness claim is made.
+
+### Final result
+
+- Appearance winner: `leonardo_v003_seed424242_st20_cfg7p5_lat3072_oct512_thr0p60.glb`.
+- Lowest measurable defects: `leonardo_v008_seed424242_st20_cfg6p5_lat3072_oct512_thr0p60.glb`.
+- Branch is prepared for manual review and push; generated GLBs and batch data remain ignored by Git.
