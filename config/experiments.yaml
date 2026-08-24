@@ -1,0 +1,17 @@
+# One-factor families. Baseline-matching values are recorded as references, not requeued.
+families:
+  - id: seeds
+    parameter: seed
+    values: [424242, 1357911, 2468022]
+  - id: steps
+    parameter: steps
+    values: [20, 30, 40]
+  - id: cfg
+    parameter: cfg
+    values: [6.0, 7.5, 9.0]
+  - id: octree
+    parameter: octree_resolution
+    values: [256, 384]
+  - id: threshold
+    parameter: threshold
+    values: [0.50, 0.60, 0.70]

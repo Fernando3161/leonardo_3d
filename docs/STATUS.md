@@ -509,6 +509,8 @@
 - `GET http://127.0.0.1:8188/queue`
 - `git -C C:\Development\Repos\aleksander_mosaik status --short --branch`
 - `git -C C:\Development\Repos\aleksander_mosaik rev-parse HEAD`
+- `C:\Users\Fernando\AppData\Local\Pandoc\pandoc.exe --standalone docs\phase6_report.md --output .cache\phase6_report.html`
+- `C:\Program Files\Google\Chrome\Application\chrome.exe --headless --disable-gpu --no-pdf-header-footer --print-to-pdf=C:\Development\Repos\leonardo_3d\docs\phase6_report.pdf file:///C:/Development/Repos/leonardo_3d/.cache/phase6_report.html`
 - `C:\Users\Fernando\AppData\Local\Pandoc\pandoc.exe --standalone docs\phase5_report.md --output .cache\phase5_report.html`
 - `C:\Program Files\Google\Chrome\Application\chrome.exe --headless --disable-gpu --no-pdf-header-footer --print-to-pdf=C:\Development\Repos\leonardo_3d\docs\phase5_report.pdf file:///C:/Development/Repos/leonardo_3d/.cache/phase5_report.html`
 
@@ -528,6 +530,10 @@
 - External Git state
   - `PASS` - unchanged at `c72a93c3dbd267461917cc2681dd47c0e1321fda`.
 - Phase report PDF validation
+  - `PASS` - Pandoc `3.10.2` produced `docs/phase6_report.pdf`; the file is
+    `91840` bytes with `%PDF-1.4` header, `%%EOF` end marker, and sha256
+    `255daf772b4d63372fb94f35240d6a791a302ba680d4012a4d48794d7bcfb0ed`.
+- Phase report PDF validation
   - `PASS` - Pandoc `3.10.2` produced `docs/phase5_report.pdf`; the file is
     `94442` bytes with `%PDF-1.4` header, `%%EOF` end marker, and sha256
     `9cf27d18589a231e2024df9cbede05167f92a5ee58c08072a763a530dc20a373`.
@@ -541,3 +547,90 @@
 ### Next phase available
 
 - `PHASE-6` - Implement and run controlled batches
+
+## PHASE-6 - Implement and run controlled batches
+
+- Date: 2026-08-24
+- Branch: `p6_controlled_batches`
+- Outcome: `PASS`
+- Gate: `GATE-6 PASS`
+
+### Scope completed
+
+- Added deterministic one-factor experiment families for seeds, steps, CFG,
+  octree resolution, and mesh threshold.
+- Implemented `src/run_batch.py` with dry-run by default and explicit
+  `--execute` for submission.
+- Printed and verified the planned 14 comparison records before execution.
+- Reused the accepted baseline for five baseline-matching records and submitted
+  the remaining nine jobs sequentially.
+- Created one timestamped batch directory and wrote its manifest before the
+  first prompt submission.
+- Recorded per-job submitted workflows, responses, histories, manifests, GLBs,
+  hashes, geometry checks, and an atomic `batch_summary.csv`.
+- Used the default stop-on-first-error behavior; no job failed.
+
+### Files changed or created
+
+- `config/experiments.yaml`
+- `src/run_batch.py`
+- `docs/phase6_report.md`
+- `docs/phase6_report.pdf`
+- `docs/STATUS.md`
+- `outputs/run_20260824_1829/` (generated and ignored by Git)
+
+### Batch evidence
+
+- Batch: `run_20260824_1829`.
+- Requested records: `14`.
+- Successful submissions: `9`.
+- Reused accepted-baseline records: `5`.
+- Failed jobs: `0`.
+- Generated GLBs: `9`, all with unique parameter-rich filenames.
+- History files: `18` - one response and one completed history record per
+  submitted job.
+- Mesh validation: `PASS` - all nine GLBs load with non-empty geometry.
+- Queue after batch: `PASS` - no running or pending prompts.
+- External Git state: `PASS` - unchanged at
+  `c72a93c3dbd267461917cc2681dd47c0e1321fda`.
+
+### Commands executed
+
+- `git switch -c p6_controlled_batches`
+- `.venv\Scripts\python.exe -m src.run_batch`
+- `.venv\Scripts\python.exe -m src.run_batch --execute`
+- `.venv\Scripts\python.exe -c "... batch row, manifest, filename, and GLB validation ..."`
+- `.venv\Scripts\python.exe -m unittest discover -s tests -v`
+- `.venv\Scripts\python.exe -m pip check`
+- `GET http://127.0.0.1:8188/queue`
+- `git -C C:\Development\Repos\aleksander_mosaik status --short --branch`
+- `git -C C:\Development\Repos\aleksander_mosaik rev-parse HEAD`
+
+### VERIFY-6
+
+- Dry plan
+  - `PASS` - 14 requested records: 9 submissions and 5 accepted-baseline
+    references.
+- Submission accounting
+  - `PASS` - every requested record has explicit `SUCCESS` or
+    `REUSED_BASELINE` status in `batch_summary.csv`.
+- Output integrity
+  - `PASS` - 9 unique GLBs, corresponding job manifests, and matching
+    parameter-rich filenames exist.
+- Geometry validation
+  - `PASS` - each generated GLB loads with non-empty geometry.
+- Batch summary
+  - `PASS` - all 14 records are represented, with duration, prompt ID, mesh
+    path, and error fields.
+- External Git state
+  - `PASS` - unchanged at `c72a93c3dbd267461917cc2681dd47c0e1321fda`.
+
+### GATE-6
+
+- `PASS` - every requested job has an explicit result, no output was
+  overwritten, filenames agree with manifests, and the batch summary accounts
+  for all submissions and baseline references.
+
+### Next phase available
+
+- `PHASE-7` - Preview, compare, and select the handoff mesh
